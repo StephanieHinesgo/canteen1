@@ -1,0 +1,35 @@
+server:
+  port: 8080
+  # servlet:
+  #   context-path: /api
+
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/fruitshop?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai
+    username: root
+    password: zjjd123*
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  jackson:
+    time-zone: Asia/Shanghai
+    date-format: yyyy-MM-dd HH:mm:ss
+
+# 自定义 JWT 配置
+jwt:
+  secret: "change-me-to-a-very-strong-secret-key"
+  expiration: 86400000          # Token 过期时间，毫秒，这里是 24 小时
+  header: "Authorization"       # 前端请求头中携带 token 的 header 名
+  prefix: "Bearer "             # token 前缀，注意有空格：Bearer <token>
+
+logging:
+  level:
+    root: INFO
+    com.fruitshop: DEBUG
